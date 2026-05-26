@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 趨勢週報</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  --ink:    #111827;
+  --ink2:   #374151;
+  --ink3:   #6B7280;
+  --line:   #E5E7EB;
+  --bg:     #F9FAFB;
+  --white:  #FFFFFF;
+  --teal:   #0D9488;
+  --teal2:  #14B8A6;
+  --teallt: #F0FDFA;
+  --c1:     #2563EB;
+  --c1lt:   #EFF6FF;
+  --c2:     #D97706;
+  --c2lt:   #FFFBEB;
+  --c3:     #059669;
+  --c3lt:   #ECFDF5;
+  --c4:     #7C3AED;
+  --c4lt:   #F5F3FF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 99;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 48px;
+}
+.nav-title { font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  font-size: 12px; color: var(--ink3);
+  text-decoration: none; padding: 4px 10px; border-radius: 4px;
+  transition: all .15s;
+}
+.nav-links a:hover { color: var(--ink); background: var(--bg); }
+
+/* ── SECTIONS ── */
+section {
+  padding: 96px 10vw 80px;
+  border-bottom: 1px solid var(--line);
+}
+section:last-child { border-bottom: none; }
+
+/* ── COVER ── */
+#cover {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--ink);
+  padding: 96px 10vw;
+  position: relative; overflow: hidden;
+}
+#cover::before {
+  content: '';
+  position: absolute; top: -20%; right: -5%;
+  width: 55vw; height: 55vw; max-width: 700px; max-height: 700px;
+  background: radial-gradient(circle, rgba(13,148,136,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cover-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--teal2); letter-spacing: .14em;
+  text-transform: uppercase; margin-bottom: 28px;
+}
+.cover-title {
+  font-size: clamp(56px, 8vw, 104px);
+  font-weight: 900; color: var(--white);
+  line-height: 1.0; letter-spacing: -.03em;
+  margin-bottom: 0;
+}
+.cover-title em { color: var(--teal2); font-style: normal; }
+.cover-sub {
+  font-size: 18px; color: rgba(255,255,255,0.45);
+  font-weight: 300; margin-top: 28px; letter-spacing: .01em;
+}
+
+/* ── SECTION HEADER ── */
+.sec-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  letter-spacing: .1em; margin-bottom: 6px;
+}
+.sec-title {
+  font-size: 28px; font-weight: 800; color: var(--ink);
+  margin-bottom: 40px; letter-spacing: -.02em;
+}
+
+/* ── CAT CARDS ── */
+.cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.cat-card { background: var(--white); padding: 32px; }
+.cat-card:hover { background: var(--bg); }
+.cat-top { display: flex; align-items: center; margin-bottom: 20px; }
+.cat-icon-title { display: flex; align-items: center; gap: 10px; }
+.cat-icon { font-size: 22px; }
+.cat-name { font-size: 16px; font-weight: 800; color: var(--ink); }
+.cat-value {
+  font-size: 13.5px; color: var(--ink2); line-height: 1.7;
+  padding: 14px 16px; border-radius: 6px; margin-bottom: 16px;
+}
+.cat-block-title {
+  font-size: 11px; font-weight: 700; color: var(--ink3);
+  letter-spacing: .06em; text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 6px; margin-top: 16px;
+}
+.cat-block-title:first-of-type { margin-top: 0; }
+.cat-text { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.cat-sources { font-size: 12.5px; color: var(--ink3); line-height: 1.8; }
+.cat-kw { font-size: 12px; color: var(--ink3); font-family: 'DM Mono', monospace; line-height: 1.9; }
+
+.f1 { border-top: 3px solid var(--c1); }
+.f2 { border-top: 3px solid var(--c2); }
+.f3 { border-top: 3px solid var(--c3); }
+.f4 { border-top: 3px solid var(--c4); }
+.t1 { color: var(--c1); background: var(--c1lt); }
+.t2 { color: var(--c2); background: var(--c2lt); }
+.t3 { color: var(--c3); background: var(--c3lt); }
+.t4 { color: var(--c4); background: var(--c4lt); }
+.v1 { background: var(--c1lt); }
+.v2 { background: var(--c2lt); }
+.v3 { background: var(--c3lt); }
+.v4 { background: var(--c4lt); }
+
+/* ── FORMAT + FILTER ── */
+#format { background: var(--bg); }
+.ff-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
+
+.table-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.table-card-head {
+  padding: 14px 20px;
+  font-size: 12px; font-weight: 700; color: var(--ink3);
+  letter-spacing: .06em; text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.format-row {
+  display: grid; grid-template-columns: 64px 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.format-row:last-child { border-bottom: none; }
+.format-label {
+  padding: 14px 16px;
+  font-size: 11px; font-weight: 700; color: var(--white);
+  display: flex; align-items: flex-start; justify-content: center;
+  text-align: center; line-height: 1.3;
+  border-right: 1px solid var(--line);
+}
+.format-desc {
+  padding: 14px 16px;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.format-opt { font-size: 11px; color: var(--ink3); font-style: italic; }
+
+.filter-row {
+  display: grid; grid-template-columns: 28px 72px 1fr;
+  gap: 12px; align-items: start;
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
+}
+.filter-row:last-child { border-bottom: none; }
+.filter-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--ink); color: var(--white);
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-family: 'DM Mono', monospace;
+  margin-top: 1px;
+}
+.filter-key { font-size: 13px; font-weight: 700; color: var(--ink); padding-top: 2px; }
+.filter-body { }
+.filter-basis {
+  font-size: 12px; color: var(--ink2); line-height: 1.6; margin-bottom: 4px;
+}
+.filter-op {
+  font-size: 11.5px; color: var(--ink3); line-height: 1.6;
+  padding-left: 8px; border-left: 2px solid var(--line);
+}
+
+/* ── FLOW ── */
+#flow { background: var(--white); }
+.flow-wrap { display: flex; align-items: stretch; gap: 0; margin-bottom: 48px; }
+.flow-step {
+  flex: 1; padding: 24px 16px; text-align: center;
+  border: 1px solid var(--line); background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  position: relative;
+}
+.flow-step + .flow-step { border-left: none; }
+.flow-step.is-human { background: var(--teallt); border-color: var(--teal2); }
+.flow-emoji { font-size: 26px; }
+.flow-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+.flow-tag {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px;
+  font-family: 'DM Mono', monospace; letter-spacing: .04em;
+}
+.tag-ai { background: var(--ink); color: var(--white); }
+.tag-human { background: var(--teal); color: var(--white); }
+.flow-desc { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+.phase-label {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase;
+  background: var(--ink); color: var(--white);
+  padding: 4px 12px; border-radius: 3px;
+  margin-bottom: 16px;
+}
+.phase-label.phase-stable {
+  background: var(--teal); color: var(--white);
+}
+.phase-note {
+  font-size: 12px; color: var(--ink3); margin-bottom: 16px;
+  font-style: italic;
+}
+
+/* confirm table */
+.confirm-wrap { border: 1px solid var(--line); }
+.confirm-head {
+  display: grid; grid-template-columns: 100px 1fr;
+  background: var(--ink); padding: 10px 20px;
+  font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.5);
+  letter-spacing: .06em; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; gap: 20px;
+}
+.confirm-row {
+  display: grid; grid-template-columns: 100px 1fr;
+  border-top: 1px solid var(--line); gap: 20px;
+}
+.confirm-row:nth-child(even) { background: var(--bg); }
+.confirm-key {
+  padding: 14px 20px;
+  font-size: 13px; font-weight: 700; color: var(--teal);
+  border-right: 1px solid var(--line);
+}
+.confirm-val { padding: 14px 20px; font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+/* ── EMAIL PREVIEW ── */
+#preview { background: #1C1C2E; }
+.preview-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: rgba(255,255,255,0.35);
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 20px;
+}
+.preview-label span { color: var(--teal2); margin-left: 10px; }
+.sec-title.light { color: var(--white); }
+.sec-num.light { color: var(--teal2); }
+
+.email-chrome {
+  max-width: 720px;
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.07), 0 32px 80px rgba(0,0,0,0.6);
+}
+.chrome-bar {
+  background: #2D2D3F; padding: 10px 16px;
+  display: flex; align-items: center; gap: 6px;
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot-r { background: #FF5F56; } .dot-y { background: #FFBD2E; } .dot-g { background: #27C93F; }
+.chrome-label {
+  font-size: 11.5px; color: rgba(255,255,255,0.3);
+  font-family: 'DM Mono', monospace; margin-left: 8px;
+}
+.email-headers {
+  background: #252535; border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 12px 20px; display: flex; flex-direction: column; gap: 4px;
+}
+.eh-row { display: flex; gap: 10px; font-size: 12px; }
+.eh-key { color: rgba(255,255,255,0.28); font-family: 'DM Mono', monospace; min-width: 32px; flex-shrink: 0; }
+.eh-val { color: rgba(255,255,255,0.65); }
+.eh-subject { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+/* the email itself */
+.email-body { background: #fff; font-family: 'Noto Sans TC', -apple-system, sans-serif; }
+.eb-head {
+  background: #111827; padding: 24px 28px 20px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.eb-head-name { font-size: 10px; color: #14B8A6; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+.eb-head-title { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.2; }
+.eb-head-right { text-align: right; }
+.eb-head-date { font-size: 11px; color: rgba(255,255,255,0.35); font-family: 'DM Mono', monospace; }
+.eb-head-count { font-size: 13px; color: #14B8A6; font-weight: 700; margin-top: 6px; }
+
+.eb-content { padding: 0 28px 24px; }
+.eb-cat { margin-top: 20px; }
+.eb-cat-badge {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 3px 10px; border-radius: 2px; margin-bottom: 10px;
+  letter-spacing: .06em; text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+}
+.eb-item {
+  padding: 12px 0 12px 14px;
+  border-left: 2px solid #E5E7EB;
+  margin-bottom: 2px;
+}
+.eb-item-date { font-size: 10px; color: #9CA3AF; font-family: 'DM Mono', monospace; margin-bottom: 3px; }
+.eb-item-title { font-size: 13px; font-weight: 700; color: #111827; margin-bottom: 4px; line-height: 1.4; }
+.eb-item-what { font-size: 12px; color: #6B7280; line-height: 1.6; margin-bottom: 4px; }
+.eb-item-why { font-size: 12px; line-height: 1.6; }
+.eb-item-why strong { color: #0D9488; font-weight: 700; }
+.eb-item-src { font-size: 11px; color: #9CA3AF; margin-top: 5px; }
+.eb-item-src a { color: #2563EB; text-decoration: none; }
+.eb-divider { height: 1px; background: #F3F4F6; margin: 18px 0 0; }
+
+.ebc1 { background: #EFF6FF; color: #1D4ED8; }
+.ebc2 { background: #FFFBEB; color: #92400E; }
+.ebc3 { background: #ECFDF5; color: #065F46; }
+.ebc4 { background: #F5F3FF; color: #5B21B6; }
+.ei1 { border-left-color: #2563EB; }
+.ei2 { border-left-color: #D97706; }
+.ei3 { border-left-color: #059669; }
+.ei4 { border-left-color: #7C3AED; }
+
+.eb-footer {
+  background: #F9FAFB; border-top: 1px solid #E5E7EB;
+  padding: 14px 28px; display: flex; justify-content: space-between; align-items: center;
+}
+.eb-footer-l { font-size: 11px; color: #9CA3AF; line-height: 1.6; }
+.eb-footer-r { font-size: 10px; color: #D1D5DB; }
+
+/* ── FADE IN ── */
+.fi { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+.fi.on { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .cat-grid { grid-template-columns: 1fr; }
+  .ff-grid { grid-template-columns: 1fr; }
+  .flow-wrap { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-title">AI 趨勢週報</div>
+  <div class="nav-links">
+    <a href="#cover">封面</a>
+    <a href="#categories">分類架構</a>
+    <a href="#format">內容規範</a>
+    <a href="#preview">週報預覽</a>
+    <a href="#flow">執行流程</a>
+  </div>
+</nav>
+
+<!-- ══ COVER ══ -->
+<section id="cover">
+  <div class="cover-label">Internal Proposal</div>
+  <h1 class="cover-title">AI<br><em>趨勢</em><br>週報</h1>
+  <p class="cover-sub">幫助同仁成為全公司最懂 AI 的人</p>
+</section>
+
+<!-- ══ CATEGORIES ══ -->
+<section id="categories">
+  <div class="fi">
+    <div class="sec-num">01</div>
+    <h2 class="sec-title">四大分類架構</h2>
+  </div>
+
+  <div class="cat-grid fi">
+    <!-- 1 -->
+    <div class="cat-card f1">
+      <div class="cat-top">
+        <div class="cat-icon-title">
+          <span class="cat-icon">🧠</span>
+          <span class="cat-name">技術與巨頭動態</span>
+        </div>
+      </div>
+      <div class="cat-value v1">
+        AI 能力邊界每季都在移動，追蹤這類讓同仁知道「現在的 AI 能做到什麼」，避免對技術現況有錯誤預期。同時掌握大廠產品端動態，技術研究與實際產品並重。
+      </div>
+      <div class="cat-block-title">內容涵蓋</div>
+      <div class="cat-text">各大模型的新版本與能力突破；OpenAI / Anthropic / Google / Meta 等大廠的產品與策略動向；Agent 框架與基礎設施標準的演進（如 MCP、Symphony）；算力與硬體競賽（NVIDIA、AI chip、資料中心）；快速崛起者的動態（Perplexity、OpenCLAW、Cursor 等）。</div>
+      <div class="cat-block-title">搜尋來源</div>
+      <div class="cat-sources">The Batch · Import AI · OpenAI / Anthropic / Google DeepMind / Meta AI 官方 Blog · TLDR AI · Ars Technica · Hugging Face Blog</div>
+      <div class="cat-block-title">關鍵字</div>
+      <div class="cat-kw">AI model release · agentic AI · reasoning model · multimodal · OpenAI · Anthropic · Google Gemini · Perplexity · OpenCLAW · NVIDIA · AI chip · data center</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="cat-card f2">
+      <div class="cat-top">
+        <div class="cat-icon-title">
+          <span class="cat-icon">💳</span>
+          <span class="cat-name">金融 AI 應用</span>
+        </div>
+      </div>
+      <div class="cat-value v2">
+        金融是公司核心業務，這個分類讓同仁直接看到 AI 如何重塑自己所在的產業。金融 AI 的應用場景高度專業且變化快速，需要獨立的來源配置與關鍵字追蹤，才能確保覆蓋深度。
+      </div>
+      <div class="cat-block-title">內容涵蓋</div>
+      <div class="cat-text">AI 在支付、風控、詐騙偵測、信用評估的實際落地案例；Agentic Commerce 對支付基礎設施的衝擊；卡組織與 FinTech 業者的 AI 策略動態；台灣金融業（國泰、富邦、中信、台新、玉山）的 AI 佈局。</div>
+      <div class="cat-block-title">搜尋來源</div>
+      <div class="cat-sources">The Financial Brand · Finextra · PYMNTS · McKinsey FS · 金管會 · 數位時代 · 科技新報 · 各銀行官網新聞稿</div>
+      <div class="cat-block-title">關鍵字</div>
+      <div class="cat-kw">agentic commerce · AI payments · AI fraud detection · KYA · AI AML · FSC AI · 國泰 AI · 富邦 AI · 台新 AI · 玉山 AI · 台灣金融科技</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="cat-card f3">
+      <div class="cat-top">
+        <div class="cat-icon-title">
+          <span class="cat-icon">🏭</span>
+          <span class="cat-name">其他產業應用</span>
+        </div>
+      </div>
+      <div class="cat-value v3">
+        看別的產業怎麼用 AI，是最快找到跨領域靈感的方式。醫療、教育、製造的落地經驗，往往比研究論文更能啟發實際應用思路。消費端的創意應用則讓同仁感受 AI 真實滲透進日常的速度。
+      </div>
+      <div class="cat-block-title">內容涵蓋</div>
+      <div class="cat-text">非金融垂直產業的 AI 落地案例（醫療、法律、教育、製造）；消費端的創意應用與社群案例，例如新模型發布後大家用它做了什麼；AI 工具改變日常工作流程的真實故事。</div>
+      <div class="cat-block-title">搜尋來源</div>
+      <div class="cat-sources">MIT Technology Review · VentureBeat AI · The Rundown AI · Ben's Bites · X（關鍵字搜尋）· Threads（社群動態）</div>
+      <div class="cat-block-title">關鍵字</div>
+      <div class="cat-kw">AI healthcare · AI legal · AI education · AI manufacturing · AI creative tool · AI app viral · ChatGPT use case · Gemini use case</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="cat-card f4">
+      <div class="cat-top">
+        <div class="cat-icon-title">
+          <span class="cat-icon">📜</span>
+          <span class="cat-name">監管與市場</span>
+        </div>
+      </div>
+      <div class="cat-value v4">
+        法規決定 AI 能做什麼、不能做什麼；投融資決定誰有資源繼續跑。兩個合在一起看，才能判斷 AI 市場的真實走向，而不只是被技術新聞牽著走。台灣《人工智慧基本法》已施行，金管會配套細則是每週必追的項目。
+      </div>
+      <div class="cat-block-title">內容涵蓋</div>
+      <div class="cat-text">各國 AI 法規進展（台灣人工智慧基本法、金管會配套細則、EU AI Act）；AI 新創的融資與併購動態；大廠的商業版圖擴張與競爭格局；市場研究報告的關鍵數據。</div>
+      <div class="cat-block-title">搜尋來源</div>
+      <div class="cat-sources">Reuters / Bloomberg AI · EU AI Act 官方 · 金管會 · 數位時代 · 科技新報 · Crunchbase · Stanford HAI · McKinsey · Gartner · PwC AI 報告</div>
+      <div class="cat-block-title">關鍵字</div>
+      <div class="cat-kw">AI regulation · EU AI Act · 金管會 AI · 人工智慧基本法 · Taiwan AI policy · AI startup funding · AI acquisition · AI governance</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FORMAT + FILTER ══ -->
+<section id="format">
+  <div class="fi">
+    <div class="sec-num">02</div>
+    <h2 class="sec-title">內容規範</h2>
+  </div>
+  <div class="ff-grid fi">
+    <div>
+      <div class="table-card">
+        <div class="table-card-head">篩選原則</div>
+        <div class="filter-row">
+          <div class="filter-num">1</div>
+          <div class="filter-key">時效性</div>
+          <div class="filter-body">
+            <div class="filter-basis">新聞發布日期必須在過去 7 天內</div>
+            <div class="filter-op">每則都標示原始發布日期；來源沒有明確日期視為不符合；舊背景脈絡只能附在同則內作補充，不能獨立成則</div>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="filter-num">2</div>
+          <div class="filter-key">重要性</div>
+          <div class="filter-body">
+            <div class="filter-basis">「影響產業格局」或「有具體數字佐證」至少符合其一</div>
+            <div class="filter-op">優先選有數據的新訊；純概念性或無具體影響的報導排除</div>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="filter-num">3</div>
+          <div class="filter-key">深度優先</div>
+          <div class="filter-body">
+            <div class="filter-basis">洞察欄位必須有明確立場，能回答「對我們產業的具體意涵是什麼」</div>
+            <div class="filter-op">
+              如果只能寫出「AI 持續發展中」這種空洞洞察，直接排除<br>
+              <strong>初期</strong>：若事件重要但分析不足，保留並標註「洞察待補充」，由人工審閱補寫<br>
+              <strong>穩定後</strong>：直接排除，另發通知給 AI 組同事記錄，以便後續追蹤
+            </div>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="filter-num">4</div>
+          <div class="filter-key">重複過濾</div>
+          <div class="filter-body">
+            <div class="filter-basis">同一事件被多個來源報導時，只保留一則</div>
+            <div class="filter-op">優先保留最原始的來源（官方公告 › 大媒體 › 其他）；若原始來源分析不足，可用分析質量較好的媒體版本替代；若無替代，特別標註需留意來源可信度</div>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="filter-num">5</div>
+          <div class="filter-key">金融優先</div>
+          <div class="filter-body">
+            <div class="filter-basis">金融 AI 應用分類的新訊應優先保障，支付相關優先</div>
+            <div class="filter-op">若自然搜集結果金融類不足，擴大關鍵字與來源範圍補足，時效性 7 天仍然適用；若擴大後仍不足，該週金融分類可從缺，品質標準不因湊數而降低</div>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="filter-num">6</div>
+          <div class="filter-key">相關性</div>
+          <div class="filter-body">
+            <div class="filter-basis">必須符合四大分類之一；重要性判斷質量，相關性判斷分類位置，兩者獨立評估</div>
+            <div class="filter-op">跨兩個分類時放入最相關的那個；初期無法歸類的先放「其他」，作為未來主題擴充或檢視分類是否 MECE 的依據；重要但暫時無法歸類的放「其他」，不重要的直接排除</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="table-card">
+        <div class="table-card-head">每則新訊格式</div>
+        <div class="format-row">
+          <div class="format-label" style="background:#6B7280">日期</div>
+          <div class="format-desc">YYYY.MM.DD，每則都標，方便時效查核</div>
+        </div>
+        <div class="format-row">
+          <div class="format-label" style="background:#111827">標題</div>
+          <div class="format-desc">一句話點出核心事件，直接說發生什麼</div>
+        </div>
+        <div class="format-row">
+          <div class="format-label" style="background:#374151">事件</div>
+          <div class="format-desc">2–3 句白話說明，附關鍵數字</div>
+        </div>
+        <div class="format-row">
+          <div class="format-label" style="background:#0D9488">洞察</div>
+          <div class="format-desc">1 句有立場的分析，回答「對我們產業的具體意涵是什麼」，不能只說「這很重要」</div>
+        </div>
+        <div class="format-row">
+          <div class="format-label" style="background:#D97706">社群</div>
+          <div class="format-desc">
+            真實案例連結，必須是可點擊的真實 URL
+            <div class="format-opt">選填，僅在有明確社群案例時附上</div>
+          </div>
+        </div>
+        <div class="format-row">
+          <div class="format-label" style="background:#2563EB">來源</div>
+          <div class="format-desc">可點擊的原始連結，方便查核時效與內容</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EMAIL PREVIEW ══ -->
+<section id="preview">
+  <div class="fi">
+    <div class="sec-num">03</div>
+    <h2 class="sec-title light">週報實際樣貌</h2>
+    <div class="preview-label">寄送方式 <span>Email 至公司信箱，每週一 09:00 自動觸發</span></div>
+  </div>
+
+  <div class="email-chrome fi">
+    <div class="chrome-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span class="chrome-label">收件匣 — AI 趨勢週報 第 1 期</span>
+    </div>
+    <div class="email-headers">
+      <div class="eh-row">
+        <span class="eh-key">寄件</span>
+        <span class="eh-val">AI 趨勢週報 &lt;ai-weekly@company.com&gt;</span>
+      </div>
+      <div class="eh-row">
+        <span class="eh-key">收件</span>
+        <span class="eh-val">全體同仁 &lt;all@company.com&gt;</span>
+      </div>
+      <div class="eh-row">
+        <span class="eh-key">主旨</span>
+        <span class="eh-val eh-subject">【AI 趨勢週報】第 1 期｜Agentic Commerce 登場 · AI 詐騙攻擊年增 180% · OpenAI Agent 協定開戰</span>
+      </div>
+    </div>
+
+    <div class="email-body">
+      <div class="eb-head">
+        <div>
+          <div class="eb-head-name">AI 趨勢週報</div>
+          <div class="eb-head-title">本週 AI 市場<br>10 分鐘全掌握</div>
+        </div>
+        <div class="eb-head-right">
+          <div class="eb-head-date">2026.04.28 — 05.04</div>
+          <div class="eb-head-count">共 9 則</div>
+        </div>
+      </div>
+
+      <div class="eb-content">
+
+        <!-- 🧠 技術與巨頭動態 -->
+        <div class="eb-cat">
+          <span class="eb-cat-badge ebc1">🧠 技術與巨頭動態</span>
+          <div class="eb-item ei1">
+            <div class="eb-item-date">2026.04.27</div>
+            <div class="eb-item-title">OpenAI 開源 Symphony：AI Agent 跨平台協作編排規範</div>
+            <div class="eb-item-what">OpenAI 發布開源 Agent 編排規範 Symphony，定義多 Agent 如何協同完成任務，與 MCP 並行成為 Agent 生態的基礎設施層。</div>
+            <div class="eb-item-why"><strong>洞察</strong>　繼 MCP 後又一搶佔 Agent 基礎設施標準的動作——誰的協定成為預設，誰就掌握整個 Agent 生態話語權</div>
+            <div class="eb-item-src">來源：<a href="#">OpenAI 官方</a></div>
+          </div>
+          <div class="eb-item ei1">
+            <div class="eb-item-date">2026.04.28</div>
+            <div class="eb-item-title">OpenAI 模型與 Codex 登陸 AWS，雙雲端渠道同步鎖定</div>
+            <div class="eb-item-what">OpenAI 宣布模型、Codex、Managed Agents 全面上架 AWS；同日更新與 Microsoft 長期合作架構。</div>
+            <div class="eb-item-why"><strong>洞察</strong>　同時深化 AWS 與 Azure 兩大渠道——企業採購 AI 的入口正被雙雲鎖定，其他供應商議價空間快速縮小</div>
+            <div class="eb-item-src">來源：<a href="#">OpenAI 官方</a></div>
+          </div>
+          <div class="eb-item ei1">
+            <div class="eb-item-date">2026.04.28</div>
+            <div class="eb-item-title">OpenCLAW 五月大更新：Agent 啟動加速、多平台穩定性提升</div>
+            <div class="eb-item-what">開源 Agent 框架發布 2026.4.29 版本，優化 Gateway 啟動速度，修復 Telegram / Slack / Discord 跨平台問題。</div>
+            <div class="eb-item-why"><strong>洞察</strong>　OpenCLAW 與 MCP 並行成為企業自建 Agent 的主流框架——開源生態成熟度直接決定企業導入 Agentic AI 的實際門檻</div>
+            <div class="eb-item-src">來源：<a href="#">OpenCLAW Release Notes</a></div>
+          </div>
+        </div>
+
+        <div class="eb-divider"></div>
+
+        <!-- 💳 金融 AI 應用 -->
+        <div class="eb-cat">
+          <span class="eb-cat-badge ebc2">💳 金融 AI 應用</span>
+          <div class="eb-item ei2">
+            <div class="eb-item-date">2026.04.28</div>
+            <div class="eb-item-title">Agentic Commerce 衝擊支付基礎建設，卡組織協定大戰白熱化</div>
+            <div class="eb-item-what">Stripe ACP、Visa Agentic Ready、Mastercard Agent Pay 三套協定同步推進；PYMNTS 調查顯示近半消費者願意讓 AI 代為購物。</div>
+            <div class="eb-item-why"><strong>洞察</strong>　現有支付架構為人類設計，AI 自主下單需全新 Know Your Agent（KYA）驗證機制——先建立 KYA 基礎設施的業者將掌握下一代支付入口</div>
+            <div class="eb-item-src">來源：<a href="#">PYMNTS</a></div>
+          </div>
+          <div class="eb-item ei2">
+            <div class="eb-item-date">2026.05.04</div>
+            <div class="eb-item-title">AI 詐騙即服務爆發，FinTech 身分驗證攻擊年增 180%</div>
+            <div class="eb-item-what">Sumsub 報告：高品質詐騙攻擊年增 180%，跨境組織系統化使用 Deepfake 與合成身分，加密平台首當其衝。</div>
+            <div class="eb-item-why"><strong>洞察</strong>　一次性 KYC 已死，全生命週期即時監控是新基本門檻——台灣支付與金融業者面臨直接的風控架構升級壓力</div>
+            <div class="eb-item-src">來源：<a href="#">Sumsub</a></div>
+          </div>
+        </div>
+
+        <div class="eb-divider"></div>
+
+        <!-- 🏭 其他產業應用 -->
+        <div class="eb-cat">
+          <span class="eb-cat-badge ebc3">🏭 其他產業應用</span>
+          <div class="eb-item ei3">
+            <div class="eb-item-date">2026.05.01</div>
+            <div class="eb-item-title">OpenCLAW 整合社群排程，傳一句話 AI 自動發佈至 9 個平台</div>
+            <div class="eb-item-what">AdaptlyPost 整合 OpenCLAW + MCP，用戶在 WhatsApp 下指令，AI 自動生成文案並排程發佈至 IG / TikTok / LinkedIn 等。</div>
+            <div class="eb-item-why"><strong>洞察</strong>　Agentic AI 從企業走向消費端的縮影——「一句話完成一件事」成為產品預設後，傳統 SaaS 操作界面邏輯將被全面顛覆</div>
+            <div class="eb-item-src">來源：<a href="#">Columbus News Online</a></div>
+          </div>
+          <div class="eb-item ei3">
+            <div class="eb-item-date">2026.04.28</div>
+            <div class="eb-item-title">OpenAI 發公開聲明承諾社群安全，AI 內容治理壓力升高</div>
+            <div class="eb-item-what">OpenAI 發布社群安全政策聲明，回應 GPT-5.5 發布後外界對生成內容監管的疑慮。</div>
+            <div class="eb-item-why"><strong>洞察</strong>　模型越強主動出牌越快——大廠搶在監管前自我宣示，是為了爭取政策窗口期，台灣金管會的跟進只是時間問題</div>
+            <div class="eb-item-src">來源：<a href="#">OpenAI 官方</a></div>
+          </div>
+        </div>
+
+        <div class="eb-divider"></div>
+
+        <!-- 📜 監管與市場 -->
+        <div class="eb-cat">
+          <span class="eb-cat-badge ebc4">📜 監管與市場</span>
+          <div class="eb-item ei4">
+            <div class="eb-item-date">2026.04.28</div>
+            <div class="eb-item-title">OpenAI 企業部署子公司完成 40 億美元融資，估值 100 億</div>
+            <div class="eb-item-what">「The Deployment Company」本週完成融資，專責企業端 AI 導入；OpenAI 研究主體與商業服務正式分拆運作。</div>
+            <div class="eb-item-why"><strong>洞察</strong>　組織分拆是成熟化的結構信號——AI 採購正從「試用」轉向「系統性採購」，台灣金融業採購決策窗口正在開啟</div>
+            <div class="eb-item-src">來源：<a href="#">Bloomberg</a></div>
+          </div>
+          <div class="eb-item ei4">
+            <div class="eb-item-date">2026.05.07</div>
+            <div class="eb-item-title">London ODSC：Agentic AI 實戰工作坊聚焦 OpenCLAW + MCP</div>
+            <div class="eb-item-what">倫敦 ODSC 社群聚焦 OpenCLAW、Claude Cowork 與 MCP 的實際工作流整合，由 Snowflake 贊助。</div>
+            <div class="eb-item-why"><strong>洞察</strong>　社群從「AI 概念介紹」轉向「Agentic AI 實戰部署」——技術已進入從業者日常，不再只是研究話題</div>
+            <div class="eb-item-src">來源：<a href="#">Meetup / ODSC London</a></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="eb-footer">
+        <div class="eb-footer-l">由 Claude Code 自動產製 · 每週一 09:00 發送<br>如有問題請聯繫週報負責人</div>
+        <div class="eb-footer-r">退訂 · 查看網頁版</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FLOW ══ -->
+<section id="flow">
+  <div class="fi">
+    <div class="sec-num">04</div>
+    <h2 class="sec-title">執行流程</h2>
+  </div>
+
+  <div class="fi">
+    <div class="flow-wrap">
+      <div class="flow-step">
+        <div class="flow-emoji">🔍</div>
+        <div class="flow-name">搜集</div>
+        <span class="flow-tag tag-ai">AI</span>
+        <div class="flow-desc">Claude Code 每週一<br>自動執行搜尋</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-emoji">✂️</div>
+        <div class="flow-name">篩選</div>
+        <span class="flow-tag tag-ai">AI</span>
+        <div class="flow-desc">依篩選原則自動評分<br>輸出候選清單</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-emoji">✍️</div>
+        <div class="flow-name">產製</div>
+        <span class="flow-tag tag-ai">AI</span>
+        <div class="flow-desc">自動生成中文<br>週報內容</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-emoji">📧</div>
+        <div class="flow-name">發送</div>
+        <span class="flow-tag tag-ai">AI</span>
+        <div class="flow-desc">寄送 AI 組同事</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step is-human">
+        <div class="flow-emoji">👁</div>
+        <div class="flow-name">人工審閱</div>
+        <span class="flow-tag tag-human">人工</span>
+        <div class="flow-desc">過目確認品質<br>補寫待補洞察</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step is-human">
+        <div class="flow-emoji">🗣</div>
+        <div class="flow-name">例會分享</div>
+        <span class="flow-tag tag-human">人工</span>
+        <div class="flow-desc">AI 組同事挑選<br>1–3 則分享</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
