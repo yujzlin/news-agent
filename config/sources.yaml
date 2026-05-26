@@ -1,0 +1,93 @@
+# 四大分類來源設定
+# - rss: 直接訂閱的 RSS feed，每週由 rss_fetch 工具拉取，只保留 7 天內項目
+# - keywords: 交給 Claude WebSearch 補抓的關鍵字（無 RSS 或在地媒體用）
+# - search_sites: 指定 WebSearch 偏好的站點（可選，協助 LLM 提升命中率）
+
+categories:
+  - id: tech_giants
+    name: 技術與巨頭動態
+    icon: 🧠
+    rss:
+      - https://www.deeplearning.ai/the-batch/feed/
+      - https://jack-clark.net/feed/                       # Import AI
+      - https://openai.com/blog/rss.xml
+      - https://www.anthropic.com/news/rss.xml
+      - https://blog.google/technology/google-deepmind/rss/
+      - https://huggingface.co/blog/feed.xml
+      - https://feeds.arstechnica.com/arstechnica/technology-lab
+    keywords:
+      - AI model release
+      - agentic AI
+      - reasoning model
+      - multimodal
+      - OpenAI
+      - Anthropic
+      - Google Gemini
+      - Perplexity
+      - OpenCLAW
+      - NVIDIA AI chip
+      - AI data center
+
+  - id: financial_ai
+    name: 金融 AI 應用
+    icon: 💳
+    rss:
+      - https://thefinancialbrand.com/feed/
+      - https://www.finextra.com/rss/headlines.aspx
+      - https://www.pymnts.com/feed/
+    keywords:
+      - agentic commerce
+      - AI payments
+      - AI fraud detection
+      - KYA Know Your Agent
+      - AI AML
+      - 金管會 AI
+      - 國泰金 AI
+      - 富邦金 AI
+      - 中信銀 AI
+      - 台新銀 AI
+      - 玉山銀 AI
+      - 台灣金融科技 AI
+    search_sites:
+      - mckinsey.com
+      - bnext.com.tw
+      - technews.tw
+
+  - id: other_industries
+    name: 其他產業應用
+    icon: 🏭
+    rss:
+      - https://www.technologyreview.com/feed/
+      - https://venturebeat.com/category/ai/feed/
+      - https://www.therundown.ai/feed
+      - https://bensbites.beehiiv.com/feed
+    keywords:
+      - AI healthcare
+      - AI legal
+      - AI education
+      - AI manufacturing
+      - AI creative tool
+      - AI app viral
+      - ChatGPT use case
+      - Gemini use case
+
+  - id: regulation_market
+    name: 監管與市場
+    icon: 📜
+    rss:
+      - https://www.reuters.com/arc/outboundfeeds/rss/category/technology/
+      - https://feeds.bloomberg.com/technology/news.rss
+    keywords:
+      - AI regulation
+      - EU AI Act
+      - 金管會 AI 細則
+      - 人工智慧基本法
+      - Taiwan AI policy
+      - AI startup funding
+      - AI acquisition
+      - AI governance
+    search_sites:
+      - crunchbase.com
+      - hai.stanford.edu
+      - gartner.com
+      - pwc.com

@@ -1,0 +1,20 @@
+# 寄件設定。
+# v1 初期：寄給 AI 組同事
+# 連續 4 週審閱無修改 → 改 to 為全體同仁信件群組
+#
+# 欄位說明：
+#   sender: 寄件人顯示名稱（email 帳號從環境變數 GMAIL_USER 取得）
+#   to / cc / bcc: 真實寄送地址清單
+
+sender: "AI 趨勢週報"
+
+to:
+  - linyujungwork@gmail.com   # placeholder：請改為 AI 組同事 email
+
+cc: []
+
+bcc: []
+
+# 升級為全體同仁時的目標群組，先存好不啟用
+graduate_to:
+  - all@company.com
