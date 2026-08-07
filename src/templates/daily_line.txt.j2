@@ -1,0 +1,18 @@
+📰 AI 每日快訊｜{{ date }}
+{% for cat in categories %}
+{% if cat['items'] %}
+
+{{ cat.icon }}【{{ cat.name }}】
+{% for item in cat['items'] %}
+▪️ {{ item.title }}
+{{ item.summary }}
+🔗 {{ item.url }}
+{% if not loop.last %}
+
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endfor %}
+
+━━━━━━━━━━
+共 {{ total_count }} 則｜昨日 AI 重點一次看

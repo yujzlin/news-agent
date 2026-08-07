@@ -18,3 +18,11 @@ bcc: []
 # 升級為全體同仁時的目標群組，先存好不啟用
 graduate_to:
   - all@company.com
+
+# 每日 LINE 快訊推播設定
+#   mode: push       -> 推給 LINE_TARGET_ID 指定的單一 user / group / room（預設）
+#         broadcast  -> 推給官方帳號的所有好友（之後要分享給同事時改這個）
+# channel access token 與 target ID 從環境變數取得：
+#   LINE_CHANNEL_ACCESS_TOKEN / LINE_TARGET_ID
+line:
+  mode: push

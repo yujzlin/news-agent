@@ -1,7 +1,8 @@
 """RSS feed collector.
 
 Fetches every feed listed in config/sources.yaml in parallel, normalises items,
-and filters to those published within the past 7 days. Items missing a publish
+and filters to those published within the lookback window (7 days for the
+weekly newsletter, 2 days for the daily LINE digest). Items missing a publish
 date are dropped (filtering rule #1 from request-description.md).
 """
 
@@ -75,10 +76,10 @@ def _fetch_one(category: dict[str, Any], feed_url: str, cutoff: datetime) -> lis
     return items
 
 
-def fetch_all() -> list[dict[str, Any]]:
-    """Return all RSS items from the past 7 days across every configured category."""
+def fetch_all(lookback_days: int = LOOKBACK_DAYS) -> list[dict[str, Any]]:
+    """Return all RSS items from the past `lookback_days` days across every category."""
     categories = _load_sources()
-    cutoff = datetime.now(timezone.utc) - timedelta(days=LOOKBACK_DAYS)
+    cutoff = datetime.now(timezone.utc) - timedelta(days=lookback_days)
 
     jobs: list[tuple[dict[str, Any], str]] = []
     for cat in categories:
